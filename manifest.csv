@@ -1,0 +1,6 @@
+file,cohort,duration_s,feed_time_s,n_fish,verified,notes
+pi_feeding_test.mp4,pi_68,1199.4,670;680,68,data-supported,compound event; 10 fps 1280x720
+new_feeding.mp4,pi_68,,721;731,68,no,feed time by eye
+blurry_feeding.mp4,pi_68,,624,68,no,blurry; time from Malavika
+feeding_test_video.mp4,phone_8,,,8,n/a,LOW feeding response
+video_20261020_163103.mp4,phone_8,,,8,n/a,probable trim of feeding_test_video

@@ -242,7 +242,26 @@ def analyse(df, args):
         out["duration_s"] = None
         out["decline_rate_per_s"] = None
 
-    out["note"] = "Single feeding video: proof of concept only. Thresholds fixed in rubric."
+    if not reliable:
+        out["unvalidated_values"] = {
+            "onset_latency_s": out["onset_latency_s"],
+            "peak_value": out["peak_value"],
+            "time_to_peak_s": out["time_to_peak_s"],
+            "duration_s": out["duration_s"],
+            "decline_rate_per_s": out["decline_rate_per_s"],
+        }
+
+        out["onset_latency_s"] = None
+        out["peak_value"] = None
+        out["time_to_peak_s"] = None
+        out["duration_s"] = None
+        out["decline_rate_per_s"] = None
+
+    out["note"] = (
+        "Single feeding video: proof of concept only. "
+        "The response index is heuristic, not a validated appetite "
+        "or satiation measure."
+    )
     return df, out, (onset_i, pk, lo, hi)
 
 
@@ -297,6 +316,8 @@ def main():
     p.add_argument("--weights", required=True, help="your trained fish detector (.pt)")
     p.add_argument("--feed-time", type=float, required=True,
                    help="seconds into the video when the feed hits the water")
+    p.add_argument("--end-time", type=float, default=None,
+                   help="optional end time in seconds; frames after this are excluded")
     p.add_argument("--out", default="out_feeding")
     p.add_argument("--roi", default="", help="water region x1,y1,x2,y2 in pixels (default: full frame)")
     p.add_argument("--top-frac", type=float, default=0.3,
@@ -318,6 +339,10 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     df, roi, band_y2 = run_detection(args)
+    if args.end_time is not None:
+        df = df[df["t"] <= args.end_time].copy()
+        if df.empty:
+            raise SystemExit("No frames remain after applying --end-time.")
     df, out, marks = analyse(df, args)
     df.to_csv(os.path.join(args.out, "features_smoothed.csv"), index=False)
     with open(os.path.join(args.out, "summary.json"), "w") as f:

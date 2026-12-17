@@ -18,3 +18,9 @@ outputs/
 runs/
 detection_check/
 detection_summary.csv
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bin
