@@ -1,0 +1,3 @@
+event_id,signal,feed_time_s,baseline_median,baseline_mad_sigma,cusum_k,cusum_h,sham_windows_tested,sham_false_alarms,cusum_onset_s,mf_peak_time_s,mf_peak_z,win_shake_frac,win_valid_frac,win_glare_med,confidence,flags,fit_ok,fit_A,fit_onset_s,fit_rise_tau_s,fit_decay_tau_s,fit_peak_z,fit_time_to_peak_s,fit_recovery_half_s,fit_recovery_z2_s,fit_area_zs,fit_rmse,fit_r2,fit_bound_warning
+feeding_20261208_150000,fused_near,502.0,0.028305,0.939066,2.0,10.0,6,1,1.0,7.0,15.88,0.061,1.0,0.0,OK,none,True,15.537,0.337,0.5,44.648,14.609,2.584,34.04,91.921,673.582,1.565,0.864,False
+feeding_20261209_150000,fused_near,507.0,-0.014935,0.982707,2.0,10.0,6,1,1.0,2.5,18.023,0.072,1.0,0.0,OK,none,True,13.638,-0.042,0.5,25.603,12.382,1.939,20.223,49.134,342.15,2.505,0.585,False

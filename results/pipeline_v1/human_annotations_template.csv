@@ -1,0 +1,5 @@
+event_id,video_path,feed_time_s,annotator,human_onset_abs_s,human_onset_rel_s,human_peak_abs_s,human_peak_rel_s,confidence,notes
+feeding_20261208_150000,footage/feeding/feeding_20261208_150000.mp4,502.0,annotator_1,,,,,,Watch video from feed_time_s - 10s to +120s independently before viewing pipeline plots.
+feeding_20261208_150000,footage/feeding/feeding_20261208_150000.mp4,502.0,annotator_2,,,,,,Watch video from feed_time_s - 10s to +120s independently before viewing pipeline plots.
+feeding_20261209_150000,footage/feeding/feeding_20261209_150000.mp4,507.0,annotator_1,,,,,,Watch video from feed_time_s - 10s to +120s independently before viewing pipeline plots.
+feeding_20261209_150000,footage/feeding/feeding_20261209_150000.mp4,507.0,annotator_2,,,,,,Watch video from feed_time_s - 10s to +120s independently before viewing pipeline plots.
