@@ -217,7 +217,7 @@ def plot_event(cd: dict, signal_col: str, k: float, h: float, res: dict, fit_p, 
 
     shake_note = f"shake_frac={res['win_shake_frac']:.2f}, valid_frac={res['win_valid_frac']:.2f}"
     ax1.set_title(
-        f"{cd['event_id']} — {signal_col}  [n=2 preliminary | {shake_note} | {res['confidence']}]",
+        f"{cd['event_id']} — {signal_col}  [{shake_note} | {res['confidence']}]",
         fontsize=11,
     )
     ax1.set_ylabel("Baseline MAD z-score")
@@ -439,10 +439,17 @@ def main():
 
     pd.DataFrame(all_tuning).to_csv(OUT_DIR / "cusum_sham_tuning.csv", index=False)
 
-    # Step 3 human annotation template (two independent annotators)
+    # Step 3 human annotation template (preserve any existing filled rows)
+    ann_path = OUT_DIR / "human_annotations_template.csv"
+    existing = pd.read_csv(ann_path) if ann_path.exists() else pd.DataFrame()
+    existing_keys = set()
+    if not existing.empty and {"event_id", "annotator"}.issubset(existing.columns):
+        existing_keys = set(zip(existing["event_id"], existing["annotator"]))
     ann_rows = []
     for cd in clip_data:
         for annotator in ("annotator_1", "annotator_2"):
+            if (cd["event_id"], annotator) in existing_keys:
+                continue
             ann_rows.append({
                 "event_id": cd["event_id"],
                 "video_path": cd["video_path"],
@@ -455,14 +462,15 @@ def main():
                 "confidence": "",
                 "notes": "Watch video from feed_time_s - 10s to +120s independently before viewing pipeline plots.",
             })
-    pd.DataFrame(ann_rows).to_csv(OUT_DIR / "human_annotations_template.csv", index=False)
+    combined_ann = pd.concat([existing, pd.DataFrame(ann_rows)], ignore_index=True) if ann_rows else existing
+    combined_ann.to_csv(ann_path, index=False)
 
     # Summary JSON
     summary = {
         "n_clips_total": int(len(manifest)),
         "n_clips_kept": int(len(kept)),
         "n_clips_dropped": int(len(manifest) - len(kept)),
-        "status": "preliminary (n=2 events; human labels and Pi reliability test pending)",
+        "status": f"preliminary (n={len(kept)} events; human labels and Pi reliability test pending)",
         "baseline_guard_s": GUARD_S,
         "sham_window_s": SHAM_LEN_S,
         "post_window_s": POST_WINDOW_S,
@@ -471,7 +479,7 @@ def main():
     }
     (OUT_DIR / "pipeline_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 
-    print("\n=== PRIMARY RESULTS (fused_near, n=2 preliminary) ===")
+    print(f"\n=== PRIMARY RESULTS (fused_near, n={len(kept)} preliminary) ===")
     cols = ["event_id", "cusum_k", "cusum_h", "sham_false_alarms", "sham_windows_tested",
             "cusum_onset_s", "mf_peak_time_s", "mf_peak_z", "fit_onset_s", "fit_peak_z",
             "fit_rise_tau_s", "fit_decay_tau_s", "fit_recovery_half_s", "fit_r2", "confidence", "flags"]
