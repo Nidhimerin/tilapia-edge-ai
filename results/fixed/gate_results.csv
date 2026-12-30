@@ -1,0 +1,7 @@
+clip,feed_s,shake_thr,baseline_valid_s,n_win_rows,shake_frac_win,valid_frac_win,nan_frac_win,baseline_cv,peak_z,peak_t_rel_s,peak_in_shake,sharpness,sharp_ratio,verdict,reasons,response_detected
+pi_feeding_test,670.0,0.0866,539.5,140,0.364,0.636,0.0,0.182,22.43,58.5,True,66.78,1.0,LOW_CONFIDENCE,shake;valid fraction;peak in shake span,True
+pi_feeding_test_flow,670.0,0.0866,539.5,140,0.364,0.636,0.0,0.212,13.22,58.5,True,66.78,1.0,LOW_CONFIDENCE,shake;valid fraction;peak in shake span,True
+new_feeding,721.0,0.1883,536.0,140,0.179,0.821,0.0,0.382,19.2,13.5,True,,,LOW_CONFIDENCE,peak in shake span,True
+new_feeding,721.0,0.1883,536.0,140,0.179,0.821,0.0,0.382,19.2,13.5,True,37.92,0.568,LOW_CONFIDENCE,peak in shake span,True
+new_feeding_flow,721.0,0.1883,536.0,140,0.179,0.821,0.0,0.283,7.1,13.5,True,37.92,0.568,LOW_CONFIDENCE,peak in shake span,True
+blurry_feeding,624.0,0.0242,555.5,140,0.15,0.85,0.0,0.47,7.13,1.5,False,4.29,0.064,LOW_CONFIDENCE,blur,True

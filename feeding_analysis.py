@@ -129,16 +129,9 @@ def analyse(df, args):
     # Smoothing with limited gap interpolation (~1 s limit)
     win = max(1, int(args.smooth_s * args.sample_fps))
     interp_limit = max(1, int(1.0 * args.sample_fps))
-    for c in ["surfacing", "dispersion", "activity"]:
-        df[c] = df[c].interpolate(
-            limit=interp_limit,
-            limit_area="inside"
-        )
-        df[c + "_s"] = df[c].rolling(
-            win,
-            center=True,
-            min_periods=1
-        ).mean()
+    for c in ["count", "surfacing", "dispersion", "activity"]:
+        df[c] = df[c].interpolate(limit=interp_limit, limit_area="inside")
+        df[c + "_s"] = df[c].rolling(win, center=True, min_periods=1).mean()
 
     # Baseline evaluation
     pre_feed_duration = max(0.0, float(args.feed_time - df["t"].min()))
@@ -269,7 +262,6 @@ def analyse(df, args):
         "The response index is heuristic, not a validated appetite "
         "or satiation measure."
     )
-
     return df, out, (onset_i, pk, lo, hi)
 
 
@@ -347,12 +339,10 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     df, roi, band_y2 = run_detection(args)
-
     if args.end_time is not None:
         df = df[df["t"] <= args.end_time].copy()
         if df.empty:
             raise SystemExit("No frames remain after applying --end-time.")
-
     df, out, marks = analyse(df, args)
     df.to_csv(os.path.join(args.out, "features_smoothed.csv"), index=False)
     with open(os.path.join(args.out, "summary.json"), "w") as f:
