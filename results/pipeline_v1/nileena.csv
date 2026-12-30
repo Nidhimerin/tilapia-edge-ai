@@ -1,0 +1,5 @@
+event_id,video_date,feed_time_s,annotator,human_onset_abs_s,human_peak_abs_s,human_onset_rel_s,human_peak_rel_s,confidence,notes
+feeding_20261208_150000,2026-12-08,502,annotator_2,503,512,,,Medium,
+feeding_20261209_150000,2026-12-09,507,annotator_2,508,523,,,Medium,
+cam_20261214_142122,2026-12-14,444,annotator_2,445,465,,,Medium,
+cam_20261215_144930,2026-12-15,439,annotator_2,440,456,,,Medium,
